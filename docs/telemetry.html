@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Automotive telemetry between QNX and Debian | CHEYON Developer Codelabs</title><link rel="stylesheet" href="site.css"></head><body><header><a href="index.html"><strong>CHEYON</strong> / Developer Codelabs</a><a href="https://github.com/KannanK55667788/CHEYON">Source on GitHub ↗</a></header><main><a href="index.html">← All codelabs</a><p class="eyebrow">Intermediate · QNX 8.0</p><h1>Automotive telemetry between QNX and Debian</h1><p><a href="https://github.com/KannanK55667788/CHEYON/blob/main/codelabs/qnx-udp-telemetry.md">Markdown original</a> · <a href="https://github.com/KannanK55667788/CHEYON/blob/main/examples/udp-telemetry/telemetry.c">Example source</a></p><div class="notice">Tutorial draft: target reproduction pending. Use a separate lab or isolate motor power. Do not replace the working cockpit services.</div><div class="layout"><nav class="steps" aria-label="Tutorial steps"><a href="#step-1">Overview</a><a href="#step-2">1. Prerequisites</a><a href="#step-3">2. Cross-compile for QNX</a><a href="#step-4">3. Test QNX loopback first</a><a href="#step-5">4. Build the receiver on Debian</a><a href="#step-6">5. Transfer a message from QNX to Debian</a><a href="#step-7">6. Understand the data flow</a><a href="#step-8">7. Troubleshooting</a><a href="#step-9">8. Record your result</a><a href="#step-10">Conclusion</a></nav><article class="panel"><p id="position" class="muted" aria-live="polite"></p><div class="progress" aria-hidden="true"><span id="bar"></span></div><section data-step id="step-1"><h2 tabindex="-1">Overview</h2><p>Inspired by CHEYON – Intelligent Software-Defined Cockpit, this hands-on tutorial teaches how to cross-compile a small native QNX application and transfer a sample vehicle telemetry message using UDP. It is an independent educational example, not the cockpit's deployed telemetry protocol. The values are simulated; no motor or sensor is controlled.</p>
+<h3>What you will learn</h3>
+<ul>
+<li>Build an AArch64 QNX executable using QNX SDP 8.0 and <code>qcc</code>.</li>
+<li>Use the POSIX socket API on QNX and Linux.</li>
+<li>Validate local communication before testing inter-VM networking.</li>
+<li>Identify basic connectivity problems.</li>
+</ul></section><section data-step id="step-2"><h2 tabindex="-1">1. Prerequisites</h2><ul>
+<li>A licensed QNX SDP 8.0 installation on a development host.</li>
+<li>Raspberry Pi 5 running QNX 8.0 (AArch64 little-endian), with SSH or a local terminal.</li>
+<li>For the inter-VM exercise, an already configured Debian ARM64 guest reachable from QNX, with GCC installed. Hypervisor provisioning is outside this lab.</li>
+<li>Access to the repository's <code>examples/udp-telemetry/telemetry.c</code> source.</li>
+<li>An isolated lab network and unused UDP port 55123. Do not change the live cockpit's service configuration. Prefer a separate test environment.</li>
+</ul>
+<p>QNX background: https://www.qnx.com/developers/docs/8.0/</p></section><section data-step id="step-3"><h2 tabindex="-1">2. Cross-compile for QNX</h2><p>On the development host, source your installed SDP environment script (replace the example path with your installation path):</p>
+<pre><code>source /path/to/qnxsdp-env.sh
+cd examples/udp-telemetry
+qcc -Vgcc_ntoaarch64le -Wall -Wextra -O2 telemetry.c -o telemetry_qnx -lsocket</code></pre>
+<p>Transfer <code>telemetry_qnx</code> to a writable executable directory on the QNX target using SSH/SCP or your usual deployment workflow. In the target shell, verify <code>uname -a</code>, change to that directory, and run <code>chmod +x telemetry_qnx</code> if required.</p></section><section data-step id="step-4"><h2 tabindex="-1">3. Test QNX loopback first</h2><p>Open two QNX terminals in the deployment directory. In terminal 1:</p>
+<pre><code>./telemetry_qnx recv</code></pre>
+<p>Expected output: <code>Listening on UDP 55123</code>.</p>
+<p>In terminal 2:</p>
+<pre><code>./telemetry_qnx send 127.0.0.1</code></pre>
+<p>The receiver should print <code>Received: seq=1 rpm=1200 gear=D speed_kmh=17</code> and exit. This validates a single datagram locally before involving another OS.</p></section><section data-step id="step-5"><h2 tabindex="-1">4. Build the receiver on Debian</h2><p>Copy <code>telemetry.c</code> into a test directory on the Debian guest. In the Debian guest shell:</p>
+<pre><code>gcc -Wall -Wextra -O2 telemetry.c -o telemetry_linux
+ip -br addr</code></pre>
+<p>Identify the guest's IPv4 address on the virtual network shared with QNX. Use the actual address, not an address copied blindly from another system.</p>
+<p>Start the receiver:</p>
+<pre><code>./telemetry_linux recv</code></pre></section><section data-step id="step-6"><h2 tabindex="-1">5. Transfer a message from QNX to Debian</h2><p>From the QNX target shell, send the message to the Debian guest's IPv4 address. Replace <code>GUEST_IPV4</code> before running:</p>
+<pre><code>./telemetry_qnx send GUEST_IPV4</code></pre>
+<p>Expected sender output:</p>
+<pre><code>Sent: seq=1 rpm=1200 gear=D speed_kmh=17</code></pre>
+<p>Expected Debian receiver output:</p>
+<pre><code>Listening on UDP 55123
+Received: seq=1 rpm=1200 gear=D speed_kmh=17</code></pre>
+<p>The receiver exits after one message. Restart it for each test. A successful <code>sendto()</code> only confirms local acceptance by the sender's networking stack; the receiver output is the evidence of delivery.</p></section><section data-step id="step-7"><h2 tabindex="-1">6. Understand the data flow</h2><p><code>QNX application -&gt; UDP socket -&gt; virtual network -&gt; Debian socket -&gt; receiver application</code></p>
+<p>The sample uses <code>socket()</code>, <code>bind()</code>, <code>sendto()</code> and <code>recvfrom()</code>. UDP does not guarantee delivery, ordering or timing. A real vehicle telemetry protocol should add sequence tracking, freshness validation, schema checking, bounded input handling and appropriate security. This lab does not demonstrate real-time guarantees or safety certification.</p></section><section data-step id="step-8"><h2 tabindex="-1">7. Troubleshooting</h2><ul>
+<li>Compiler not found: check the SDP environment and installed target toolchain.</li>
+<li>Bind fails: another process may already own the port. Stop only your test process, or change the port in both test builds.</li>
+<li>Loopback works but inter-VM delivery fails: confirm guest addressing, routing and allowed UDP traffic. Do not disable firewalls or modify working production services to force the test.</li>
+<li>Receiver is waiting: verify the destination address and that the receiver was started before the sender. Press Ctrl+C to exit the test receiver.</li>
+</ul></section><section data-step id="step-9"><h2 tabindex="-1">8. Record your result</h2><p>For a published tutorial, include actual target <code>uname -a</code>, the cross-compile command, QNX sender output and guest receiver output. Remove credentials and sensitive details. Distinguish observed results from expected outputs.</p></section><section data-step id="step-10"><h2 tabindex="-1">Conclusion</h2><p>You have learned how a small QNX-native program can exchange vehicle-like telemetry with a Linux guest through standard networking interfaces. This pattern illustrates one part of CHEYON's heterogeneous cockpit architecture without depending on its full hardware and application stack.</p>
+<p><strong>Validation note:</strong> This draft example was checked using Linux loopback in the authoring environment. QNX cross-compilation and actual inter-VM delivery still require verification by the project team before publication.</p></section><div class="controls"><button id="prev" class="secondary">← Back</button><button id="next">Next →</button></div></article></div></main><script src="lab.js"></script><footer>CHEYON · QNX Global Hackathon 2026 · Independent project tutorials, not official QNX training. <a href="https://github.com/KannanK55667788/CHEYON/blob/main/LICENSE">License</a> · <a href="https://github.com/KannanK55667788/CHEYON/blob/main/docs/validation.md">Validation status</a></footer></body></html>
