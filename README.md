@@ -359,10 +359,13 @@ These lessons shaped the architecture. The project does not claim all failure mo
 
 ## Developer codelabs
 
+Browse the [CHEYON Developer Codelabs index](codelabs/README.md) for all three learning exercises.
+
 | Tutorial | Learn | Status |
 |---|---|---|
 | [BLE HCI and GATT on QNX 8.0](codelabs/qnx-ble-gatt.md) | Native Bluetooth controller integration and smartphone service discovery | Draft |
 | [Automotive telemetry between QNX and Linux](codelabs/qnx-udp-telemetry.md) | Cross-compilation and UDP communication across operating systems | Draft; independent sample source available |
+| [Inspect a heterogeneous QNX Hypervisor system](codelabs/qnx-hypervisor.md) | Read-only host and guest inspection and virtual network verification | Draft; preconfigured guests required |
 
 The [UDP example](examples/udp-telemetry/) is a standalone educational exercise using simulated data, not the deployed vehicle protocol.
 
