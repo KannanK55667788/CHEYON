@@ -1,0 +1,8 @@
+Local validation only:
+PASS Linux C ATT V51: existing discovery/navigation/telemetry; protected direct read/write and read-by-UUID reject pending approval; approved read succeeds.
+PASS Linux C companion: signed temperature; text fragmentation; repeated/out-of-order route fragment recovery; pending/disconnect invalidation.
+PASS Linux full GALAXY build with original baseline headers (-Wall -Wextra).
+PASS Kotlin standalone CompanionWire codec.
+PASS Python actual loopback HTTPS with certificate validation, wrong password rejected, correct password upload stored, PNG and two-page PDF preview import, invalid input preserves old document. First test startup was too early (connection refused); after waiting two seconds test passed.
+PASS ffprobe verified 3 MPEG-1 video files, 640x360 (original demo animations).
+NOT RUN: QNX cross-compile, Android full Gradle build, Debian EGL/GLES compilation (headers missing here), target UI/phone hardware and security audit. No production BLE pairing, no speaker audio, no encryption at rest, no phone music library/artwork transfer. Do not upload real identity or registration documents on this bench prototype.

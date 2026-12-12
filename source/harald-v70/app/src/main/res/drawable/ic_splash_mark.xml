@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple V chevron over a low horizon line: a silhouette mark, not a detailed illustration. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M36,38 L54,70 L72,38"
+        android:strokeWidth="4"
+        android:strokeColor="#F4C430"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M30,78 L78,78"
+        android:strokeWidth="1.5"
+        android:strokeColor="#62645F"
+        android:strokeLineCap="round" />
+</vector>

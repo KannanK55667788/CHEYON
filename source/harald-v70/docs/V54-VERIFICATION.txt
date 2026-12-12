@@ -1,0 +1,6 @@
+V54: actual local checks
+PASS Kotlin standalone telemetry decoding, wheel progress, navigation wire and route interpolation.
+PASS Kotlin standalone document packet encoding, CRC, final partial chunk, bounds, ACK validation.
+PASS Python receiver missing chunk recovery, CRC rejection, parked gate, actual PNG preview.
+PASS Python mocked voice protocol CHV1/CHV2, invalid token, no-wake suppression, Cheyenne alias, direct dispatch, valid WAV.
+Android UI changes statically reviewed; Android SDK/Gradle cache unavailable, so no APK build or physical routing, insets, hands-free accuracy or BLE upload validation. V53 host/guest sources unchanged. V54 does not fix UART overrun. Actual HFP support and 8095 forwarding required.

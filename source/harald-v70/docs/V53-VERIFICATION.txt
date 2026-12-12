@@ -1,0 +1,8 @@
+V53 checks in editing environment:
+PASS standalone Kotlin DocumentWire checks (CRC, chunk bounds, matching transfer ID, complete ACK).
+PASS existing standalone Kotlin telemetry, wheel progression, interpolation, 5504 encoding.
+PASS Python receiver tests (missing chunk retry, CRC mismatch rejection, parked/approved gating, PNG preview).
+PASS native host ATT V52 regression (Linux stubs, not QNX hardware).
+PENDING Android Studio SDK35 full compile and runtime. PENDING QNX and Debian target builds. PENDING phone microphone/speaker, Wi-Fi forwarding, actual BLE transfer and physical displays.
+
+PASS actual synthetic PDF and PNG via receiver with CRC and preview conversion.

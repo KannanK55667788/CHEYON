@@ -1,0 +1,8 @@
+[Unit]
+Description=CHEYON Internet reachability probe
+After=network.target
+[Service]
+Type=oneshot
+User=visteon
+ExecStart=/home/visteon/horizon-cheyon-v2/network-check.sh
+NoNewPrivileges=true

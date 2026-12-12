@@ -1,0 +1,6 @@
+PASS native GALAXY Linux compile and two-frame simulation (V52 overlays on exact base sources)
+PASS V52 ATT test using Linux QNX mapping constants stubbed; real hardware not tested
+PASS companion route/text/clock regression
+PASS standalone Kotlin bench logic, raw ADC fallback and wheel validity
+PASS Python deterministic intent, stale state, unapproved action, actual PNG receiver preview, offset retry, CRC rejection
+Pending full QNX, Android Gradle and Debian EGL builds; physical audio/voice, ADC, street, BLE document and cold-boot validation

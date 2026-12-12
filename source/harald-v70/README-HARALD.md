@@ -1,0 +1,24 @@
+# HARALD / VisteonConnect V54 — full Android Studio project
+
+Version 1.5.1-harald-v54 (versionCode 8), application ID `com.visteon.connect` unchanged. Build the complete project; no patch script is required.
+
+## Android Studio (other laptop)
+1. Extract the archive and open `VisteonConnect` (contains `settings.gradle.kts`).
+2. Use Gradle JDK 17, Android SDK Platform 35, Gradle sync with internet access. Build **debug** (`gradlew.bat :app:assembleDebug :app:testDebugUnitTest` on Windows or `./gradlew ...` on Linux/macOS).
+3. APK: `app/build/outputs/apk/debug/app-debug.apk`. Use the same signing key as the existing installed app. A different laptop's debug key can prevent an in-place upgrade; copy the original debug keystore securely or back up settings before uninstalling. No signing key is included.
+4. Grant Nearby devices, location for navigation/weather, music permission as needed, and microphone permission when opening CHEYON Voice. Voice screen requires Android 12+; other features min SDK 26.
+
+## Changes
+- Home: live battery, speed, fuel, weather and navigation; no Total Insights or mode toggles. CHEYON Voice button and Vehicle connection button.
+- Navigation: existing MapLibre/OSM, Valhalla routing, Photon destination search, real GPS or wheel-driven bench progress, moving marker, turn guidance and road-name transmission. Public providers need internet; a Google Maps key is not required. Route/road quality and real hardware still need verification.
+- Music: local files and existing Audius online search/streaming, where available. Phone-selected audio output. Provider availability and optional public API key are external dependencies.
+- Vehicle: live drive telemetry, connect/disconnect, documents. Settings tab restored with name editor, reconnect and alert preferences; demo/app-mode controls remain removed. No capabilities report. Existing connection flow retains phone screen-lock confirmation and CHEYON Allow/Reject. No Park prerequisite for connection approval once Pi V51.2 or supplied V53 CHEYON is running; reverse camera still has priority. Documents retain separate Park/zero RPM rule.
+- Voice: Settings > CHEYON voice connection: save Pi Wi-Fi IPv4 and token once. Home > CHEYON Voice > Test connection (requires V54 CHV2 server) > Start hands-free listening. Speak into the Bluetooth speaker: “Hey CHEYON, what is my battery percentage?” in one utterance. Tap once to start; no button press per question. Optional Talk once bypasses wake gate. Android speech-triggered recording and Bluetooth routing refuse handset fallback. Pi performs STT, wake phrase detection, LLM and TTS. Listening stops on leaving the voice page; no background/locked-screen listening. Ambient speech above the energy threshold is forwarded to the Pi for wake filtering, so keep the page closed when not in use. Do not disclose token. This prototype TCP link is not encrypted; use private trusted hotspot. Voice token is distinct from document upload (which has no separate password/IP/fingerprint).
+
+## Documents
+Vehicle > Vehicle documents (prominent button near top of Vehicle screen). Use small **synthetic** PDF (1–8 pages), PNG or JPEG, at most 65,536 bytes. Choose category, choose file, upload. Keep page open, vehicle in Park at zero RPM, approved BLE connected. No HTTP URL, document password or certificate fingerprint. Progress uses actual Debian receiver offset; complete means CRC verified and preview saved. Open CHEYON Settings > Documents > category. The existing BLE link is not encrypted; do not use real personal documents. At 11 payload bytes per write, a large file may take many minutes; use supplied tiny sample first. Larger normal scans/PDFs are not supported by this version; reduce them externally for demo. Do not bypass the safety gate.
+
+**Pi dependency:** V51 GATT lacks characteristic 550B and cannot receive this upload. Install the separately supplied `Visteon_V54_Pi_Support.zip` (host V52-compatible GATT, CHEYON overlay, document receiver) before testing documents. Normal BLE/navigation remain compatible with V51.2. Upload control is always visible and explains a missing 550B, unavailable link, Park requirement or oversized file. Direct voice vehicle actions need the supplied CHEYON state/command IPC. Existing V1/V53 bridge supports only Talk once; upgrade to V54 for hands-free and the Test connection action.
+
+## Tests and limitations
+Standalone Kotlin document wire checks and existing telemetry/navigation bench checks passed; native host ATT tests and Python document receiver/preview tests passed. See docs/V54-VERIFICATION.txt for new checks. No Android SDK/Gradle dependency cache is present in the editing environment; full APK build and physical routing/upload are pending. This is source for a stationary educational prototype, not road-ready software.

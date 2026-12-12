@@ -1,0 +1,4 @@
+PASS V49 telemetry: captured real packets, invalid flags, signed current, unsigned pulses, freshness
+PASS Wheel progress: 36 km/h = 10 m/s; zero speed, non-D, invalid/stale samples, no catch-up after stall
+PASS Route interpolation: segment crossing, arrival clamp and duplicate points
+PASS Navigation 5504: expected 20-byte little-endian vector

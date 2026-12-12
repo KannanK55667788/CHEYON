@@ -1,0 +1,22 @@
+[Unit]
+Description=CHEYON local voice assistant
+After=horizon.service ollama.service sound.target
+Wants=ollama.service
+[Service]
+User=visteon
+Group=visteon
+WorkingDirectory=/home/visteon/cheyon-voice
+ExecStart=/home/visteon/cheyon-voice/.venv/bin/python /home/visteon/cheyon-voice/main.py
+Environment=PYTHONUNBUFFERED=1
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=CHEYON_MODEL=qwen2.5:1.5b
+EnvironmentFile=-/home/visteon/cheyon-voice/audio.env
+Restart=on-failure
+RestartSec=10
+Nice=10
+CPUQuota=75%
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

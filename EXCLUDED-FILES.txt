@@ -1,0 +1,11 @@
+source/harald-v70/app/src/main/res/font/manrope_semibold.ttf
+source/harald-v70/app/src/main/res/font/manrope_regular.ttf
+source/harald-v70/app/src/main/res/font/manrope_extralight.ttf
+source/harald-v70/app/src/main/res/font/manrope_light.ttf
+source/harald-v70/app/src/main/res/font/manrope_bold.ttf
+source/harald-v70/app/src/main/res/font/manrope_medium.ttf
+source/v65-infotainment/src/design_ui.h.before-approval-change
+source/v65-infotainment/src/live_map.h.before-v51-fix
+reference/galaxy-current/galaxy/galaxy_guest_mirror
+reference/Visteon_V52_CHEyon_Integration/voice/original-actions.py
+reference/Visteon_V52_CHEyon_Integration/voice/original-main.py

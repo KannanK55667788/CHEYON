@@ -1,0 +1,10 @@
+Local execution results (not Raspberry Pi hardware tests):
+PASS Linux GCC V50 ATT discovery, V49 telemetry encoding/validity/expiry, read-only permission, V48 navigation compatibility, new companion write/read permissions and 550A one-shot read.
+PASS Linux GCC companion receiver: signed temperature, fragmented text, bounded atomic route, disconnect invalidation.
+PASS Linux GCC full GALAXY source with baseline headers, zero warnings at -Wall -Wextra.
+PASS Kotlin V49 telemetry: captured real packets, invalid flags, signed current, unsigned pulses, freshness.
+PASS Kotlin wheel progress: 36 km/h = 10 m/s; zero speed, non-D, invalid/stale samples, no catch-up after stall.
+PASS Kotlin route interpolation: segment crossing, arrival clamp and duplicate points.
+PASS Kotlin navigation 5504: expected 20-byte little-endian vector.
+PASS Kotlin companion: bounded route, text fragments, signed temperature, empty route.
+NOT TESTED: full Android build; QNX target compile; Debian EGL/GLES full build; actual hardware or application regressions. Debian graphics headers absent in this environment.

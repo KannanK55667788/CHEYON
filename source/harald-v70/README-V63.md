@@ -1,0 +1,6 @@
+# HARALD V63
+Install matching Debian V63 bridge first, keep existing working V62.1 QNX proxy. Build in Android Studio with existing signing key; version code 16. Reconnect automatically follows Settings, independent of voice service; explicit disconnect remains respected and host approval still required. GATT timeout 4 seconds, reduced duplicate road writes and route burst size. This does not fix RF interference or guarantee HFP/A2DP stability.
+
+Navigation uses route provider instructions near 300, 100 and 25 m thresholds, actual distance and arrival; route identity, maneuver index, freshness and a short prompt lifetime prevent repeat/stale guidance. During hands-free the microphone worker pauses between utterances to speak a Piper-generated WAV using the existing Bluetooth playback route and navigation gain. When hands-free is off, offline English Android TTS uses system navigation audio routing; connect media audio and choose Bluetooth output. A prompt may be skipped when voice processing is busy or data goes stale. Wheel-driven mode is a bench simulation. No motor or camera changes.
+
+Tests: tools/NavSpeechChecks.kt standalone Kotlin planner checks; Python bridge tests in separate package. Full Android Gradle build and physical validation required.

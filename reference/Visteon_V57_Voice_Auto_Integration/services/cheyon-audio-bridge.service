@@ -1,0 +1,18 @@
+[Unit]
+Description=CHEYON phone audio bridge
+After=network-online.target ollama.service
+Wants=network-online.target ollama.service
+[Service]
+User=visteon
+Group=visteon
+WorkingDirectory=/home/visteon/cheyon-voice
+ExecStart=/bin/sh -c 'export CHEYON_BRIDGE_TOKEN="$(cat /home/visteon/cheyon-voice/bridge.token)"; exec /home/visteon/cheyon-voice/.venv/bin/python /home/visteon/cheyon-voice/voice_bridge_server.py'
+Environment=CHEYON_REQUIRE_APPROVED=1
+CPUQuota=100%
+Nice=10
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

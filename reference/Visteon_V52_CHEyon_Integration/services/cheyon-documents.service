@@ -1,0 +1,17 @@
+[Unit]
+Description=CHEYON approved BLE bench document receiver
+After=network-online.target horizon.service
+Wants=network-online.target
+[Service]
+User=visteon
+Group=visteon
+WorkingDirectory=/home/visteon/cheyon-v52-documents
+ExecStart=/usr/bin/python3 /home/visteon/cheyon-v52-documents/ble_documents.py
+Restart=on-failure
+RestartSec=5
+Nice=10
+CPUQuota=50%
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

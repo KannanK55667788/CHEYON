@@ -1,0 +1,1 @@
+V55: targeted Bluetooth playback route repair only. Same CHV1/CHV2 protocol and Pi server. Existing Settings, document transfer and BLE unchanged. Wake-free UI assumes the Debian no-wake patch is installed. Android compilation and actual Bluetooth routing not tested here.
