@@ -1,13 +1,15 @@
 # CHEYON Developer Codelabs
 
-Hands-on QNX 8.0 learning resources from the CHEYON intelligent software-defined cockpit project.
+[Open interactive codelab website](https://kannank55667788.github.io/CHEYON/) (requires GitHub Pages deployment)
 
-| Tutorial | Learning objective | Status |
-|---|---|---|
-| [01 — Native BLE HCI and GATT](qnx-ble-gatt.md) | Compile the native server and inspect GATT services on a configured Raspberry Pi 5 | Draft; firmware setup and target reproduction pending |
-| [02 — Automotive telemetry between QNX and Debian](qnx-udp-telemetry.md) | Cross-compile and send a simulated vehicle UDP packet | Linux loopback checked; QNX target test pending |
-| [03 — Inspect a heterogeneous QNX Hypervisor system](qnx-hypervisor.md) | Identify host and guest OS environments and verify virtual networking | Inspection exercise for preconfigured guests; target evidence pending |
+Learn QNX 8.0 from the CHEYON software-defined cockpit. Each exercise includes prerequisites, source code references, commands, expected output, completion criteria and limitations.
 
-All labs are independent educational material. They are not official QNX training or automotive safety guidance. Disconnect motor power during diagnostics and do not replace live cockpit services.
+| Tutorial | Level | Steps | Scope |
+|---|---|---:|---|
+| [01 — Build and explore native Bluetooth LE on QNX 8.0](qnx-ble-gatt.md) | Advanced | 11 | Requires an already initialized Raspberry Pi 5 Bluetooth controller. The team reported V65.3 advertising and a phone connection; this tutorial has not been independently reproduced. |
+| [02 — Send automotive telemetry from QNX to Debian](qnx-udp-telemetry.md) | Intermediate | 11 | Independent educational example; Linux loopback was checked previously. QNX cross-compilation and real guest delivery still require target evidence. |
+| [03 — Inspect and understand a QNX Hypervisor cockpit](qnx-hypervisor.md) | Intermediate | 10 | Read-only inspection exercise for an existing configured Hypervisor system. Clean-board provisioning and exact final VM configuration are not included. |
 
-[Project README](../README.md) · [Architecture](../docs/architecture.md) · [Validation and evidence](../docs/validation.md)
+Suggested learning order: Hypervisor inspection → UDP telemetry → native BLE. These exercises are independent educational material, not official QNX training. Use a controlled bench, isolate motor power and preserve the live services. All actual target evidence must be captured before claiming a reproduced result.
+
+[Architecture](../docs/architecture.md) · [Build guide](../docs/build-and-validation.md) · [Validation](../docs/validation.md)
